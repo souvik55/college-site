@@ -1,4 +1,10 @@
 import os
+import subprocess, sys
+
+if not os.path.exists("college.db"):   # fresh server: build the demo database first
+    for _s in ["create_db.py", "seed_db.py", "add_timetable_table.py",
+               "create_users.py", "upgrade_users.py"]:
+        subprocess.run([sys.executable, _s], check=True)
 import importlib
 import random
 import sqlite3
